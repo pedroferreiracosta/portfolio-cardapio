@@ -1,5 +1,6 @@
 import { CATEGORIES, type MenuProject, type CategoryKey } from "@/lib/projects";
 import { ProjectRow } from "./ProjectRow";
+import { Reveal, RevealStagger, RevealItem } from "@/components/motion/Reveal";
 
 const ORDER: CategoryKey[] = ["entradas", "principais", "especialidade", "sobremesa"];
 
@@ -11,16 +12,18 @@ export function MenuSection({ projects }: { projects: MenuProject[] }) {
 
   return (
     <section id="cardapio" className="px-6 md:px-12 max-w-5xl mx-auto py-20 md:py-28">
-      <p className="font-mono text-xs uppercase tracking-[0.25em] text-cobre mb-3">
-        O cardápio
-      </p>
-      <h2 className="font-display font-bold text-3xl md:text-4xl mb-14 text-papel">
-        Escolha um prato — ou peça algo parecido.
-      </h2>
+      <Reveal>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-cobre mb-3">
+          O cardápio
+        </p>
+        <h2 className="font-display font-bold text-3xl md:text-4xl mb-14 text-papel">
+          Escolha um prato — ou peça algo parecido.
+        </h2>
+      </Reveal>
 
-      <div className="flex flex-col gap-14">
+      <RevealStagger className="flex flex-col gap-14" stagger={0.12}>
         {byCategory.map(({ category, items }) => (
-          <div key={category.key}>
+          <RevealItem key={category.key}>
             <div className="flex items-baseline gap-3 mb-1">
               <h3 className="font-display text-sm uppercase tracking-[0.15em] text-musgo font-bold px-3 py-1 rounded-full border border-musgo/60">
                 {category.label}
@@ -34,9 +37,9 @@ export function MenuSection({ projects }: { projects: MenuProject[] }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </RevealItem>
         ))}
-      </div>
+      </RevealStagger>
     </section>
   );
 }

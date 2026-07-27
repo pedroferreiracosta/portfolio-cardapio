@@ -1,3 +1,5 @@
+import { Reveal, RevealStagger, RevealItem } from "@/components/motion/Reveal";
+
 const STEPS = [
   {
     step: "1",
@@ -25,22 +27,24 @@ const STEPS = [
 export function ProcessSection() {
   return (
     <section id="processo" className="px-6 md:px-12 max-w-5xl mx-auto py-20 md:py-28 border-t border-grafite/20">
-      <p className="font-mono text-xs uppercase tracking-[0.25em] text-cobre mb-3">
-        Como funciona
-      </p>
-      <h2 className="font-display font-bold text-3xl md:text-4xl mb-14 text-papel">
-        Monte seu pedido.
-      </h2>
+      <Reveal>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-cobre mb-3">
+          Como funciona
+        </p>
+        <h2 className="font-display font-bold text-3xl md:text-4xl mb-14 text-papel">
+          Monte seu pedido.
+        </h2>
+      </Reveal>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <RevealStagger className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8" stagger={0.1}>
         {STEPS.map((s) => (
-          <div key={s.step}>
+          <RevealItem key={s.step}>
             <span className="font-mono text-cobre text-sm">{s.step}</span>
             <h3 className="font-display text-xl font-semibold text-papel mt-2 mb-2">{s.title}</h3>
             <p className="text-papel/65 text-sm leading-relaxed">{s.text}</p>
-          </div>
+          </RevealItem>
         ))}
-      </div>
+      </RevealStagger>
     </section>
   );
 }
