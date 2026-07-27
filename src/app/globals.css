@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TOKENS — sistema "Menu Editorial"
+   Evita de propósito os clichês de "AI design" (bege+terracota
+   #F4F1EA/#D97757) e o dark-mode roxo/azul neon genérico: aqui a
+   referência é o cardápio de um restaurante de autor lido como
+   sistema tipográfico, não como cenografia (sem giz, sem madeira).
+   ============================================================ */
+:root {
+  --tinta: #14171c;      /* fundo principal, quase preto azulado */
+  --papel: #ede7db;      /* texto sobre fundo escuro, tom de papel */
+  --cobre: #b5652b;      /* accent primário — CTAs, números de prato */
+  --musgo: #46543f;      /* tag de categoria / "especialidade da casa" */
+  --grafite: #6b665c;    /* linhas pontilhadas, texto secundário */
+
+  --tinta-alta: #1c2027; /* leve elevação sobre o fundo (cards) */
+}
+
+@theme inline {
+  --color-tinta: var(--tinta);
+  --color-papel: var(--papel);
+  --color-cobre: var(--cobre);
+  --color-musgo: var(--musgo);
+  --color-grafite: var(--grafite);
+  --color-tinta-alta: var(--tinta-alta);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+::selection {
+  background: var(--cobre);
+  color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobre);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Leader dots — a linha pontilhada clássica de cardápio entre nome e preço/ano */
+.leader-dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--grafite);
+  margin: 0 0.75em;
+  transform: translateY(-0.35em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
