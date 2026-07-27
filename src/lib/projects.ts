@@ -40,7 +40,7 @@ export type MenuProject = {
   category: CategoryKey;
   stack: string[];
   liveUrl: string;
-  codeUrl: string;
+  codeUrl: string | null; // null quando o repositório é privado — sem link pra ninguém de fora abrir
   year: number;
 };
 
@@ -108,7 +108,7 @@ function mergeProjects(repos: GithubRepo[], vercelProjects: VercelProject[]): Me
         category: inferCategory(repo),
         stack: inferStack(repo),
         liveUrl: vp.productionUrl,
-        codeUrl: repo.htmlUrl,
+        codeUrl: repo.isPrivate ? null : repo.htmlUrl,
         year: new Date(deployedAt).getFullYear(),
       };
       return project;

@@ -11,6 +11,25 @@ export type VercelResult = {
 };
 
 /**
+ * A API da Vercel devolve, em `url`, o endereço do deployment específico
+ * (com hash aleatório — muda a cada deploy). O domínio estável do projeto
+ * vem em `alias`: preferimos um domínio próprio, depois o `*.vercel.app`
+ * curto, e só caímos pro `url` bruto se nada mais existir.
+ */
+function pickProductionUrl(
+  target: { url?: string; alias?: string[] } | undefined
+): string | null {
+  if (!target) return null;
+  const aliases = (target.alias ?? []).filter(
+    (a) => !a.includes("-git-") && !a.endsWith("-projects.vercel.app")
+  );
+  const customDomain = aliases.find((a) => !a.endsWith(".vercel.app"));
+  const shortVercelAlias = aliases.find((a) => a.endsWith(".vercel.app"));
+  const chosen = customDomain ?? shortVercelAlias ?? target.url;
+  return chosen ? `https://${chosen}` : null;
+}
+
+/**
  * Projetos com deploy de produção na Vercel. Nunca lança — sem token, ou com
  * a API fora do ar, devolve lista vazia + motivo, e quem chama decide o
  * fallback (dados mock), pra a página nunca quebrar por causa disso.
@@ -41,9 +60,12 @@ export async function fetchVercelProjects(): Promise<VercelResult> {
       projects: Array<{
         name: string;
         framework: string | null;
-        targets?: { production?: { url?: string; readyState?: string; createdAt?: number } };
+        targets?: {
+          production?: { url?: string; alias?: string[]; readyState?: string; createdAt?: number };
+        };
         latestDeployments?: Array<{
           url?: string;
+          alias?: string[];
           target?: string | null;
           readyState?: string;
           createdAt?: number;
@@ -58,7 +80,7 @@ export async function fetchVercelProjects(): Promise<VercelResult> {
 
       return {
         name: project.name,
-        productionUrl: prod?.url ? `https://${prod.url}` : null,
+        productionUrl: pickProductionUrl(prod),
         lastDeployedAt: prod?.createdAt ? new Date(prod.createdAt).toISOString() : null,
         framework: project.framework,
       };

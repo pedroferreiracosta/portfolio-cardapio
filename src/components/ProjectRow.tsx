@@ -54,14 +54,16 @@ export function ProjectRow({ project }: { project: MenuProject }) {
           >
             Ver esse projeto no ar →
           </a>
-          <a
-            href={project.codeUrl}
-            target="_blank"
-            rel="noopener"
-            className="text-grafite hover:text-papel transition-colors"
-          >
-            Ver a receita (código) →
-          </a>
+          {project.codeUrl && (
+            <a
+              href={project.codeUrl}
+              target="_blank"
+              rel="noopener"
+              className="text-grafite hover:text-papel transition-colors"
+            >
+              Ver a receita (código) →
+            </a>
+          )}
         </div>
       </div>
     </details>

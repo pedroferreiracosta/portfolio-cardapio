@@ -1,11 +1,11 @@
 // TODO: preencha com seus dados reais antes de publicar.
 export const siteConfig = {
-  name: "Seu Nome", // TODO
-  role: "Desenvolvedor(a) front-end freelancer", // TODO: ajuste seu título/posicionamento
+  name: "Pedro Ferreira",
+  role: "Designer & desenvolvedor front-end freelancer", // TODO: ajuste seu título/posicionamento se quiser
   bio: "TODO: duas ou três frases curtas sobre você — o que você faz, pra quem, e o que te diferencia.",
-  whatsappNumber: "5500000000000", // TODO: DDI+DDD+número, só dígitos (ex: 5547999999999)
-  email: "voce@exemplo.com", // TODO
-  instagramUrl: "https://instagram.com/seu_usuario", // TODO
+  whatsappNumber: "5547999568478",
+  email: "pedroferreiradesigner01@gmail.com",
+  instagramUrl: "https://instagram.com/pedroecom_",
   githubUsername: process.env.GITHUB_USERNAME ?? "seu-usuario",
 };
 
