@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const archivo = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "900"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -22,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cardápio de Projetos",
+  title: "Pedro Ferreira — Designer & desenvolvedor front-end",
   description:
-    "Uma vitrine dos projetos que já coloquei no ar — escolha o que combina com o que você precisa.",
+    "Projetos reais que já coloquei no ar — sites, sistemas e produtos digitais. Vamos conversar sobre o seu.",
 };
 
 export default function RootLayout({
@@ -35,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${playfairDisplay.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-tinta text-papel font-body">
+      <body className="min-h-full flex flex-col bg-bg text-fg font-body">
         {children}
       </body>
     </html>

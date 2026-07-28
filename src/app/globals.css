@@ -1,29 +1,52 @@
 @import "tailwindcss";
 
 /* ============================================================
-   TOKENS — sistema "Menu Editorial"
-   Evita de propósito os clichês de "AI design" (bege+terracota
-   #F4F1EA/#D97757) e o dark-mode roxo/azul neon genérico: aqui a
-   referência é o cardápio de um restaurante de autor lido como
-   sistema tipográfico, não como cenografia (sem giz, sem madeira).
+   TOKENS — "Monochrome Motion"
+   Near-black/near-white base with a single blue accent reserved for
+   interactive elements. Dark is the default surface (best backdrop for
+   the scroll/parallax motion this system leans on); prefers-color-scheme:
+   light swaps every token below without a JS toggle or a flash on load.
    ============================================================ */
 :root {
-  --tinta: #14171c;      /* fundo principal, quase preto azulado */
-  --papel: #ede7db;      /* texto sobre fundo escuro, tom de papel */
-  --cobre: #b5652b;      /* accent primário — CTAs, números de prato */
-  --musgo: #46543f;      /* tag de categoria / "especialidade da casa" */
-  --grafite: #6b665c;    /* linhas pontilhadas, texto secundário */
+  --bg: #09090b; /* page background */
+  --surface: #18181b; /* cards, elevated panels */
+  --surface-hover: #202024;
+  --fg: #fafafa; /* primary text */
+  --muted-fg: #a1a1aa; /* secondary text */
+  --border: #27272a;
+  --accent: #60a5fa; /* links / small accents on dark bg — meets 4.5:1 */
+  --accent-solid: #2563eb; /* button fills — always paired with white text */
+  --on-accent: #ffffff;
+  --grain-blend: overlay;
+  --grain-opacity: 0.035;
+}
 
-  --tinta-alta: #1c2027; /* leve elevação sobre o fundo (cards) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface-hover: #f1f1f2;
+    --fg: #09090b;
+    --muted-fg: #52525b;
+    --border: #e4e4e7;
+    --accent: #2563eb;
+    --accent-solid: #2563eb;
+    --on-accent: #ffffff;
+    --grain-blend: multiply;
+    --grain-opacity: 0.02;
+  }
 }
 
 @theme inline {
-  --color-tinta: var(--tinta);
-  --color-papel: var(--papel);
-  --color-cobre: var(--cobre);
-  --color-musgo: var(--musgo);
-  --color-grafite: var(--grafite);
-  --color-tinta-alta: var(--tinta-alta);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-fg: var(--fg);
+  --color-muted-fg: var(--muted-fg);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-on-accent: var(--on-accent);
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
@@ -35,22 +58,21 @@
 }
 
 body {
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--bg);
+  color: var(--fg);
   position: relative;
 }
 
-/* Grão de papel sutil sobre o fundo — textura, não decoração chapada.
-   SVG turbulence inline em opacidade baixíssima, fixo (não rola com o
-   scroll), não intercepta clique. */
+/* Subtle grain — texture, not decoration. Fixed so it never scrolls,
+   blend mode flips per color scheme so it reads correctly on both. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -60,23 +82,14 @@ body > * {
 }
 
 ::selection {
-  background: var(--cobre);
-  color: var(--tinta);
+  background: var(--accent-solid);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cobre);
+  outline: 2px solid var(--accent-solid);
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-/* Leader dots — a linha pontilhada clássica de cardápio entre nome e preço/ano */
-.leader-dots {
-  flex: 1;
-  min-width: 1.5rem;
-  border-bottom: 2px dotted var(--grafite);
-  margin: 0 0.75em;
-  transform: translateY(-0.35em);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -85,9 +85,9 @@ interface Props {
  * line, then dissolves and loops. Static (no scramble) under
  * prefers-reduced-motion — the words just sit there, fully legible. */
 export function TextRevealWall({
-  words = ["SITES", "SISTEMAS", "CARDÁPIOS", "DEPLOY", "SUPORTE"],
-  textColor = "rgba(237, 231, 219, 0.35)",
-  wordsColor = "#b5652b",
+  words = ["SITES", "SISTEMAS", "PRODUTOS", "DEPLOY", "SUPORTE"],
+  textColor = "var(--muted-fg)",
+  wordsColor = "var(--accent)",
   font = {
     fontFamily: "var(--font-mono)",
     fontSize: 15,

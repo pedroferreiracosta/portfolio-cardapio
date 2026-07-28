@@ -12,23 +12,23 @@ export type Category = {
 export const CATEGORIES: Record<CategoryKey, Category> = {
   entradas: {
     key: "entradas",
-    label: "Entradas",
-    tagline: "Landing pages — rápidas, diretas, feitas pra converter",
+    label: "Landing pages",
+    tagline: "Rápidas, diretas, feitas pra converter",
   },
   principais: {
     key: "principais",
-    label: "Pratos principais",
-    tagline: "Sites institucionais — a base sólida de qualquer marca",
+    label: "Sites institucionais",
+    tagline: "A base sólida de qualquer marca",
   },
   especialidade: {
     key: "especialidade",
-    label: "Especialidade da casa",
-    tagline: "E-commerces e dashboards — autorais, com mais camadas",
+    label: "E-commerce & dashboards",
+    tagline: "Projetos autorais, com mais camadas",
   },
   sobremesa: {
     key: "sobremesa",
-    label: "Sobremesa",
-    tagline: "Experimentos e projetos pessoais",
+    label: "Experimentos",
+    tagline: "Estudos e projetos pessoais",
   },
 };
 
