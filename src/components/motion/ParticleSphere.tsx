@@ -179,7 +179,11 @@ export function ParticleSphere({
     const containerWidth = container.clientWidth || container.offsetWidth || 400;
     const containerHeight = container.clientHeight || container.offsetHeight || 400;
 
-    const canvasOverflowMultiplier = 2.5;
+    // Was 2.5 (6.25x the container's pixel area) to give headroom against
+    // clipping in the old Framer editor canvas; that overdraw was a real GPU
+    // cost for a decorative element, so it's trimmed to just enough margin
+    // to keep the sphere's rotation from clipping at its own bounding box.
+    const canvasOverflowMultiplier = 1.3;
     const canvasWidth = containerWidth * canvasOverflowMultiplier;
     const canvasHeight = containerHeight * canvasOverflowMultiplier;
 
@@ -199,7 +203,8 @@ export function ParticleSphere({
 
     const renderer = new WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(canvasWidth, canvasHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
     renderer.outputColorSpace = "srgb";
     const canvas = renderer.domElement;
     canvas.style.position = "absolute";
@@ -468,13 +473,42 @@ export function ParticleSphere({
       }
     };
 
+    // Scrolled off-screen, the sphere still has an interactive canvas with a
+    // live WebGL context — without this gate it keeps rendering every frame
+    // even when nobody can see it, which is wasted GPU work that shows up as
+    // jank elsewhere on the page (this sits alongside a full-page starfield
+    // and, further down, the footer globe, so idle cost adds up).
+    let isInView = true;
+
     const startAnimation = () => {
+      if (!isInView) return;
       if (animationFrameId === null) {
         lastFrameTime = performance.now();
         animationFrameId = requestAnimationFrame(animate);
         animationFrameRef.current = animationFrameId;
       }
     };
+
+    const stopAnimation = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        animationFrameRef.current = null;
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        if (isInView) {
+          startAnimation();
+        } else {
+          stopAnimation();
+        }
+      },
+      { threshold: 0 }
+    );
+    visibilityObserver.observe(container);
 
     startAnimation();
 
@@ -800,6 +834,7 @@ export function ParticleSphere({
     window.addEventListener("resize", handleResize);
 
     return () => {
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
       if (animationFrameId !== null) {

@@ -13,9 +13,12 @@ export function Hero() {
     >
       <div
         aria-hidden
-        className="hidden xl:block absolute right-[3%] top-1/2 -translate-y-1/2 h-[420px] w-[420px]"
+        className="absolute top-2 right-2 h-40 w-40 opacity-60
+                   sm:h-52 sm:w-52 sm:opacity-70
+                   lg:top-10 lg:right-6 lg:h-72 lg:w-72 lg:opacity-90
+                   xl:top-1/2 xl:right-[3%] xl:h-[420px] xl:w-[420px] xl:-translate-y-1/2 xl:opacity-100"
       >
-        <ParticleSphere sphereColor="#2563eb" particlesCount={3000} />
+        <ParticleSphere sphereColor="#2563eb" particlesCount={2000} />
       </div>
       <div className="relative max-w-5xl w-full mx-auto px-6 md:px-12">
         <HeroReveal delay={0}>

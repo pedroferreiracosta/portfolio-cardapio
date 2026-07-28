@@ -210,8 +210,13 @@ export function GlitterWrap({
       nextFlash: 0,
     });
 
+    // Capped separately from the requested prop (rather than just changing
+    // the layout's default) so this stays cheap on mobile regardless of
+    // what a future caller passes in.
+    const mobileCap = window.innerWidth < 768 ? 90 : Infinity;
+
     const syncCount = () => {
-      const count = Math.max(1, Math.floor(propsRef.current.particleCount));
+      const count = Math.max(1, Math.min(mobileCap, Math.floor(propsRef.current.particleCount)));
       if (stars.length === count) return;
       if (stars.length > count) {
         stars.length = count;
@@ -225,7 +230,8 @@ export function GlitterWrap({
     };
 
     const resize = (entry?: ResizeObserverEntry) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const maxDpr = window.innerWidth < 768 ? 1.25 : 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const cr = entry?.contentRect;
       const rectW = cr?.width || container.clientWidth || container.getBoundingClientRect().width;
       const rectH = cr?.height || container.clientHeight || container.getBoundingClientRect().height;

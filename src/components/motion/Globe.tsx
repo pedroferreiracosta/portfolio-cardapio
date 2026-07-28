@@ -208,6 +208,29 @@ export function Globe({
   const containerRef = useRef<HTMLDivElement>(null);
   const [, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [shouldInit, setShouldInit] = useState(false);
+
+  // The globe sits in the footer, below the fold. Without this, the WebGL
+  // context, the land-geometry build and the remote GeoJSON fetch + 2048x1024
+  // canvas raster pass all happened the instant the page loaded — real
+  // main-thread cost competing with the Hero's own sphere and the site-wide
+  // starfield for a widget nobody has scrolled to yet. Defer all of it until
+  // the globe is close to entering view.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldInit(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   const dotColor = dots.color;
   const dotSize = dots.size;
@@ -224,7 +247,7 @@ export function Globe({
   const scaleMultiplier = mapScaleUiToMultiplier(scale);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!shouldInit || !containerRef.current) return;
     const container = containerRef.current;
     const containerWidth = container.clientWidth || container.offsetWidth || 800;
     const containerHeight = container.clientHeight || container.offsetHeight || 600;
@@ -239,7 +262,8 @@ export function Globe({
 
     const renderer = new WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(containerWidth, containerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
     renderer.outputColorSpace = "srgb";
     const canvas = renderer.domElement;
     canvas.style.position = "absolute";
@@ -650,11 +674,35 @@ export function Globe({
       }
     };
 
+    // Auto-rotation means `needsContinue` above is true forever, so once
+    // scrolled past (this is the footer — the only way back to it is
+    // scrolling up again) the globe would otherwise keep spinning and
+    // rendering indefinitely with nobody looking at it.
+    let isInView = true;
     const startAnimation = () => {
+      if (!isInView) return;
       if (animationFrameId === null) {
         animationFrameId = requestAnimationFrame(animate);
       }
     };
+    const stopAnimation = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        if (isInView) {
+          startAnimation();
+        } else {
+          stopAnimation();
+        }
+      },
+      { threshold: 0 }
+    );
+    visibilityObserver.observe(container);
     if (rotationSpeed !== 0) {
       startAnimation();
     }
@@ -761,14 +809,23 @@ export function Globe({
       canvas.removeEventListener("mousedown", handleMouseDown);
       canvas.removeEventListener("mousemove", handleMouseMove);
       canvas.removeEventListener("touchstart", handleTouchStart);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
       renderer.dispose();
       container.removeChild(canvas);
     };
   }, [
+    // `dots` and `markerConfig` are deliberately NOT deps here: they're
+    // object-literal props (Footer passes a fresh `dots={{...}}` on every
+    // render), so depending on their reference tore the whole WebGL scene
+    // down and rebuilt it — including a network fetch + a 2048x1024 canvas
+    // raster pass — on every parent re-render. The primitive fields actually
+    // read inside the effect (dotColor, dotSize, density, allDots,
+    // markerConfig.color via markerRadiusMultiplier) are already tracked
+    // individually below.
+    shouldInit,
     speed,
     smoothing,
-    dots,
     fill,
     fillColor,
     allDots,
@@ -777,7 +834,7 @@ export function Globe({
     dotColor,
     scale,
     stopOnHover,
-    markerConfig,
+    markerConfig.color,
     direction,
     initialLatitude,
     initialLongitude,
