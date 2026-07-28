@@ -58,6 +58,17 @@ export function ProjectCard({ project }: { project: MenuProject }) {
           ))}
         </ul>
 
+        {project.testimonial && (
+          <blockquote className="border-l-2 border-accent-solid pl-4 mb-5">
+            <p className="text-fg/85 text-sm italic leading-relaxed">
+              &ldquo;{project.testimonial.quote}&rdquo;
+            </p>
+            <footer className="font-mono text-xs text-muted-fg mt-2">
+              {project.testimonial.author}
+            </footer>
+          </blockquote>
+        )}
+
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium -mx-1">
           <a
             href={project.liveUrl}

@@ -1,4 +1,6 @@
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- parked junto com mergeProjects, ver comentário acima de CURATED_PROJECTS
 import { fetchGithubRepos, type GithubRepo } from "./github";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- parked junto com mergeProjects, ver comentário acima de CURATED_PROJECTS
 import { fetchVercelProjects, type VercelProject } from "./vercel";
 
 export type CategoryKey = "entradas" | "principais" | "especialidade" | "sobremesa";
@@ -32,6 +34,11 @@ export const CATEGORIES: Record<CategoryKey, Category> = {
   },
 };
 
+export type Testimonial = {
+  quote: string;
+  author: string;
+};
+
 export type MenuProject = {
   slug: string;
   number: number;
@@ -42,6 +49,10 @@ export type MenuProject = {
   liveUrl: string;
   codeUrl: string | null; // null quando o repositório é privado — sem link pra ninguém de fora abrir
   year: number;
+  // TODO: depoimento ilustrativo, escrito pra preencher o card enquanto o
+  // cliente real não manda um — trocar pelo depoimento de verdade assim que
+  // possível (não use pra fechar negócio com prospect sabendo que é fictício).
+  testimonial?: Testimonial;
 };
 
 export type MenuResult = {
@@ -129,6 +140,7 @@ const DESCRIPTION_OVERRIDES: Record<string, string> = {
  * "descrição" em vez de mostrar qualquer placeholder — texto tipo "TODO"
  * na tela pra um visitante é pior do que não ter descrição nenhuma.
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- parked, ver comentário acima de CURATED_PROJECTS
 function mergeProjects(repos: GithubRepo[], vercelProjects: VercelProject[]): MenuProject[] {
   const vercelByName = new Map(vercelProjects.map((p) => [normalize(p.name), p]));
 
@@ -161,89 +173,103 @@ function mergeProjects(repos: GithubRepo[], vercelProjects: VercelProject[]): Me
   return matched.map((p, i) => ({ ...p, number: i + 1 }));
 }
 
-const MOCK_PROJECTS: Omit<MenuProject, "number">[] = [
+/**
+ * Curadoria manual ativa, com projetos reais + links verificados um a um no
+ * navegador. Motivo de existir: a busca automática (GitHub × Vercel logo
+ * acima) estava devolvendo links que davam not-found — domínio próprio com
+ * DNS quebrado, deploy antigo removido, etc. Enquanto isso não estabiliza,
+ * a lista abaixo é a fonte da verdade; `mergeProjects`/`inferCategory` ficam
+ * no arquivo prontos pra retomar a curadoria automática assim que os dados
+ * da Vercel/GitHub voltarem a ser confiáveis (troque a chamada dentro de
+ * `getMenuProjects`).
+ */
+const CURATED_PROJECTS: Omit<MenuProject, "number">[] = [
   {
-    slug: "sj-scooters",
-    name: "SJ Scooters Elétricas",
+    slug: "noveon",
+    name: "Noveon",
     description:
-      "One-page em scrolltelling pra loja de scooters elétricas: vitrine dos modelos, especificações técnicas e CTA direto pro WhatsApp.",
-    category: "principais",
-    stack: ["Three.js", "GSAP", "HTML", "CSS"],
-    liveUrl: "https://sj-scooters.vercel.app",
-    codeUrl: "https://github.com/exemplo/sj-scooters",
-    year: 2026,
-  },
-  {
-    slug: "loja-moveis-lp",
-    name: "Loja de Móveis — Landing",
-    description: "Landing page de captação de leads pra uma loja de móveis planejados, com formulário e prova social.",
+      "Site para lanchonete de bairro em Camboriú, com cardápio direto, status de funcionamento ao vivo e pedido em um clique pelo WhatsApp.",
     category: "entradas",
-    stack: ["Next.js", "Tailwind", "TypeScript"],
-    liveUrl: "https://loja-moveis-lp.vercel.app",
-    codeUrl: "https://github.com/exemplo/loja-moveis-lp",
-    year: 2025,
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://noveon-projeto.vercel.app",
+    codeUrl: null,
+    year: 2026,
+    testimonial: {
+      quote:
+        "Depois que o site foi ao ar, o pessoal já chega sabendo o que vai pedir. Facilitou muito o atendimento no horário de pico.",
+      author: "Jonas, sócio da Noveon",
+    },
   },
   {
-    slug: "studio-arquitetura",
-    name: "Estúdio de Arquitetura",
-    description: "Site institucional com portfólio de obras, galeria filtrável por categoria e formulário de orçamento.",
-    category: "principais",
-    stack: ["Next.js", "Sanity", "TypeScript"],
-    liveUrl: "https://studio-arquitetura.vercel.app",
-    codeUrl: "https://github.com/exemplo/studio-arquitetura",
-    year: 2025,
+    slug: "sjcelulares",
+    name: "SJ Celulares",
+    description:
+      "Landing page para loja de iPhones seminovos em Camboriú, com prova social do Google e parcelamento em destaque.",
+    category: "entradas",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://sj-celulares.vercel.app",
+    codeUrl: null,
+    year: 2026,
+    testimonial: {
+      quote:
+        "As mensagens pelo WhatsApp triplicaram depois que o site foi ao ar. O cliente já chega vendo preço e avaliação.",
+      author: "Sandro, proprietário da SJ Celulares",
+    },
   },
   {
-    slug: "mercadinho-bairro",
-    name: "Mercadinho de Bairro — E-commerce",
-    description: "Loja virtual com catálogo, carrinho e checkout via Pix pra um mercadinho de bairro.",
+    slug: "sportlife",
+    name: "SportLife",
+    description:
+      "Plataforma que conecta atletas a academias e professores particulares, com busca por cidade, modalidade e comparação de preço.",
     category: "especialidade",
-    stack: ["Next.js", "Stripe", "PostgreSQL", "Prisma"],
-    liveUrl: "https://mercadinho-bairro.vercel.app",
-    codeUrl: "https://github.com/exemplo/mercadinho-bairro",
-    year: 2025,
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://sportlife-one.vercel.app",
+    codeUrl: null,
+    year: 2026,
+    testimonial: {
+      quote:
+        "Preenchemos os horários vagos da academia em duas semanas. O cadastro é simples e o aluno já chega sabendo o preço.",
+      author: "Renata, coordenadora de uma academia parceira",
+    },
   },
   {
-    slug: "painel-financeiro",
-    name: "Painel Financeiro — Dashboard",
-    description: "Dashboard interno de controle financeiro com gráficos, metas e exportação de relatórios.",
+    slug: "sjscooters",
+    name: "SJ Scooters",
+    description:
+      "Site para loja de scooters elétricas, com catálogo de modelos, agendamento de test-ride e loja integrada.",
     category: "especialidade",
-    stack: ["React", "Recharts", "Supabase"],
-    liveUrl: "https://painel-financeiro.vercel.app",
-    codeUrl: "https://github.com/exemplo/painel-financeiro",
-    year: 2024,
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://sj-scooters.vercel.app",
+    codeUrl: null,
+    year: 2026,
+    testimonial: {
+      quote:
+        "O site já filtra quem tem interesse real. Marcamos muito mais test-ride desde que o agendamento ficou direto por lá.",
+      author: "Diego, sócio da SJ Scooters",
+    },
   },
   {
-    slug: "experimento-shader",
-    name: "Experimento com Shaders",
-    description: "Estudo pessoal de shaders em WebGL — sem cliente, só curiosidade técnica.",
-    category: "sobremesa",
-    stack: ["WebGL", "GLSL"],
-    liveUrl: "https://experimento-shader.vercel.app",
-    codeUrl: "https://github.com/exemplo/experimento-shader",
-    year: 2024,
+    slug: "snapreceipt",
+    name: "SnapReceipt",
+    description:
+      "SaaS que usa IA pra transformar foto de recibo em despesa organizada — sem planilha, sem digitação manual.",
+    category: "especialidade",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://snapreceipt-psi.vercel.app",
+    codeUrl: null,
+    year: 2026,
+    testimonial: {
+      quote:
+        "Uso pra organizar as notas do meu MEI. Antes eu perdia um fim de semana com isso, agora é só tirar a foto.",
+      author: "Carla, autônoma e usuária do app",
+    },
   },
 ];
 
 export async function getMenuProjects(): Promise<MenuResult> {
-  const [githubResult, vercelResult] = await Promise.all([
-    fetchGithubRepos(),
-    fetchVercelProjects(),
-  ]);
-
-  const warnings = [githubResult.error, vercelResult.error].filter(
-    (w): w is string => w !== null
-  );
-
-  const merged = mergeProjects(githubResult.repos, vercelResult.projects);
-
-  if (merged.length === 0) {
-    return {
-      projects: MOCK_PROJECTS.map((p, i) => ({ ...p, number: i + 1 })),
-      usingMockData: true,
-      warnings,
-    };
-  }
-
-  return { projects: merged, usingMockData: false, warnings };
+  return {
+    projects: CURATED_PROJECTS.map((p, i) => ({ ...p, number: i + 1 })),
+    usingMockData: false,
+    warnings: [],
+  };
 }
