@@ -1,5 +1,6 @@
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { Reveal } from "@/components/motion/Reveal";
+import { FlashlightText } from "@/components/motion/FlashlightText";
 
 export function ContactCta() {
   return (
@@ -8,9 +9,20 @@ export function ContactCta() {
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent mb-4">
           Próximo passo
         </p>
-        <h2 className="font-display font-black text-4xl md:text-6xl leading-[1.02] mb-10 text-fg max-w-3xl">
-          Bora tirar seu projeto do papel e colocar no ar?
-        </h2>
+        <div className="mb-10 max-w-3xl">
+          <FlashlightText
+            text="Bora tirar seu projeto do papel e colocar no ar?"
+            dimColor="#fafafa"
+            brightColor="#60a5fa"
+            maskSize={260}
+            font={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 900,
+              fontSize: "clamp(2.25rem, 6vw, 3.75rem)",
+              lineHeight: "1.02em",
+            }}
+          />
+        </div>
 
         <div className="flex flex-wrap gap-4">
           <a

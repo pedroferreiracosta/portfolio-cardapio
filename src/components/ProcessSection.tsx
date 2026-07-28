@@ -5,7 +5,7 @@ const STEPS = [
     step: "1",
     title: "Contato",
     // TODO: revisar texto do processo de trabalho
-    text: "Você me conta o que precisa — mesmo que ainda esteja bagunçado na sua cabeça.",
+    text: "Você me conta o que precisa, mesmo que ainda esteja bagunçado na sua cabeça.",
   },
   {
     step: "2",
@@ -15,7 +15,7 @@ const STEPS = [
   {
     step: "3",
     title: "Desenvolvimento",
-    text: "Desenvolvimento com atualizações frequentes — sem sumiço, sem surpresa no final.",
+    text: "Desenvolvimento com atualizações frequentes, sem sumiço e sem surpresa no final.",
   },
   {
     step: "4",

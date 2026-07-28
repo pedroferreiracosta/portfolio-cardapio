@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { GlitterWrap } from "@/components/motion/GlitterWrap";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -21,9 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pedro Ferreira — Designer & desenvolvedor front-end",
+  title: "Pedro Ferreira, Designer & desenvolvedor full-stack",
   description:
-    "Projetos reais que já coloquei no ar — sites, sistemas e produtos digitais. Vamos conversar sobre o seu.",
+    "Projetos reais que já coloquei no ar: sites, sistemas e produtos digitais. Vamos conversar sobre o seu.",
 };
 
 export default function RootLayout({
@@ -37,6 +38,12 @@ export default function RootLayout({
       className={`${archivo.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-fg font-body">
+        <GlitterWrap
+          particleCount={160}
+          speed={3.5}
+          brightness={45}
+          style={{ position: "fixed", inset: 0 }}
+        />
         {children}
       </body>
     </html>

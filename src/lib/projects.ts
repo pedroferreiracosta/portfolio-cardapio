@@ -252,7 +252,7 @@ const CURATED_PROJECTS: Omit<MenuProject, "number">[] = [
     slug: "snapreceipt",
     name: "SnapReceipt",
     description:
-      "SaaS que usa IA pra transformar foto de recibo em despesa organizada — sem planilha, sem digitação manual.",
+      "SaaS que usa IA pra transformar foto de recibo em despesa organizada, sem planilha e sem digitação manual.",
     category: "especialidade",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://snapreceipt-psi.vercel.app",

@@ -1,6 +1,6 @@
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { HeroReveal } from "@/components/motion/HeroReveal";
-import { HeroParallaxBlob } from "@/components/motion/HeroParallaxBlob";
+import { ParticleSphere } from "@/components/motion/ParticleSphere";
 import { TextMorph } from "@/components/motion/TextMorph";
 
 const PROJECT_KINDS = ["site", "landing page", "e-commerce", "dashboard", "sistema"];
@@ -11,11 +11,12 @@ export function Hero() {
       id="hero"
       className="relative min-h-[92svh] flex flex-col justify-center pt-24 overflow-hidden"
     >
-      <HeroParallaxBlob />
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-bg pointer-events-none"
-      />
+        className="hidden xl:block absolute right-[3%] top-1/2 -translate-y-1/2 h-[420px] w-[420px]"
+      >
+        <ParticleSphere sphereColor="#2563eb" particlesCount={3000} />
+      </div>
       <div className="relative max-w-5xl w-full mx-auto px-6 md:px-12">
         <HeroReveal delay={0}>
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent mb-6">
@@ -36,8 +37,8 @@ export function Hero() {
         <HeroReveal delay={0.2}>
           <p className="max-w-xl text-fg/75 text-lg leading-relaxed mb-10">
             {/* TODO: revisar bio curta */}
-            Cada projeto abaixo é um site ou sistema real que eu já publiquei
-            — não protótipo, não mockup. Escolha o que mais se parece com o
+            Cada projeto abaixo é um site ou sistema real que eu já publiquei,
+            não protótipo, não mockup. Escolha o que mais se parece com o
             que você precisa, e a gente conversa sobre o seu.
           </p>
         </HeroReveal>
