@@ -688,6 +688,46 @@ export function Globe({
     };
     canvas.addEventListener("mousedown", handleMouseDown);
 
+    // Touch equivalent of the mouse-drag rotation above — same rotation
+    // math, sourced from the first touch point instead of clientX/clientY.
+    // touchmove calls preventDefault so dragging the globe doesn't also
+    // scroll the page underneath it.
+    const handleTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      isDragging = true;
+      velocity.x = 0;
+      velocity.y = 0;
+      lastMouseX = touch.clientX;
+      lastMouseY = touch.clientY;
+      startAnimation();
+      const handleTouchMoveDrag = (moveEvent: TouchEvent) => {
+        const moveTouch = moveEvent.touches[0];
+        if (!moveTouch) return;
+        moveEvent.preventDefault();
+        const sensitivity = mapDragSpeedUiToSensitivity(dragSpeed);
+        const dxm = moveTouch.clientX - lastMouseX;
+        const dym = moveTouch.clientY - lastMouseY;
+        targetRotation.x += dxm * sensitivity;
+        targetRotation.y += dym * sensitivity;
+        targetRotation.y = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, targetRotation.y));
+        velocity.x = dxm * sensitivity * 0.3;
+        velocity.y = dym * sensitivity * 0.3;
+        lastMouseX = moveTouch.clientX;
+        lastMouseY = moveTouch.clientY;
+      };
+      const handleTouchEndDrag = () => {
+        document.removeEventListener("touchmove", handleTouchMoveDrag);
+        document.removeEventListener("touchend", handleTouchEndDrag);
+        document.removeEventListener("touchcancel", handleTouchEndDrag);
+        isDragging = false;
+      };
+      document.addEventListener("touchmove", handleTouchMoveDrag, { passive: false });
+      document.addEventListener("touchend", handleTouchEndDrag);
+      document.addEventListener("touchcancel", handleTouchEndDrag);
+    };
+    canvas.addEventListener("touchstart", handleTouchStart, { passive: true });
+
     const raycaster = new Raycaster();
     const mouse = new Vector2();
     const handleMouseMove = (event: MouseEvent) => {
@@ -720,6 +760,7 @@ export function Globe({
       if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
       canvas.removeEventListener("mousedown", handleMouseDown);
       canvas.removeEventListener("mousemove", handleMouseMove);
+      canvas.removeEventListener("touchstart", handleTouchStart);
       resizeObserver.disconnect();
       renderer.dispose();
       container.removeChild(canvas);
