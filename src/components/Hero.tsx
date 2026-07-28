@@ -9,10 +9,14 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[92svh] flex flex-col justify-center px-6 md:px-12 max-w-5xl mx-auto pt-24 overflow-hidden"
+      className="relative min-h-[92svh] flex flex-col justify-center pt-24 overflow-hidden"
     >
       <HeroParallaxBlob />
-      <div className="relative">
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-bg pointer-events-none"
+      />
+      <div className="relative max-w-5xl w-full mx-auto px-6 md:px-12">
         <HeroReveal delay={0}>
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent mb-6">
             Portfólio de projetos

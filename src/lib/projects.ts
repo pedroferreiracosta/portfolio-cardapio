@@ -86,25 +86,67 @@ function inferStack(repo: GithubRepo): string[] {
 }
 
 /**
+ * Curadoria manual: slugs (nome do repo normalizado) que nunca devem
+ * aparecer no portfólio, mesmo tendo deploy de produção ativo. Ajuste essa
+ * lista conforme novos projetos entram no ar.
+ * - "pedrodesigner": é este mesmo site — mostrá-lo como projeto dele mesmo
+ *   é confuso (o visitante clicaria e cairia de volta aqui).
+ * - "minhasmusicas": ferramenta pessoal com dado de teste visível
+ *   ("TESTE cloudinary apagar") — não está pronta pra vitrine.
+ * - "ferreiradetetive": entrega real, mas o layout (ícones genéricos,
+ *   corte abrupto pro branco) fica abaixo do nível visual dos outros
+ *   projetos da lista.
+ */
+const EXCLUDED_SLUGS = new Set(["pedrodesigner", "minhasmusicas", "ferreiradetetive"]);
+
+/**
+ * Descrições revisadas manualmente pra quando o repositório no GitHub não
+ * tem (ou tem uma) descrição fraca — evita cair no fallback vazio e, pior,
+ * evita mostrar qualquer texto de placeholder pro visitante. Escritas a
+ * partir de uma visita real a cada site. Chave é o slug (nome do repo
+ * normalizado).
+ */
+const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  adscalesite:
+    "Landing page de captação para agência de performance em e-commerce, com formulário de diagnóstico gratuito.",
+  ducarmo:
+    "Site para professora de canto e técnica vocal, com aulas gravadas, player de músicas e agendamento direto.",
+  noveonprojeto:
+    "Site para lanchonete de bairro, com cardápio, status de funcionamento ao vivo e pedido pelo WhatsApp.",
+  sjcelulares:
+    "Landing page para loja de iPhones seminovos, com avaliações do Google e parcelamento em destaque.",
+  sjscooters:
+    "Site para loja de scooters elétricas, com modelos, agendamento de test-ride e loja integrada.",
+  snapreceipt:
+    "SaaS que usa IA pra transformar foto de recibo em despesa organizada, sem planilha e sem digitação manual.",
+};
+
+/**
  * Cruza repositórios do GitHub com projetos da Vercel pelo nome. Critério de
- * entrada no cardápio: só repositórios com deploy de produção ativo na
- * Vercel — sem link ao vivo, sem prato no cardápio.
+ * entrada no portfólio: só repositórios com deploy de produção ativo na
+ * Vercel e fora da curadoria manual acima — sem link ao vivo, sem card no
+ * portfólio. Sem descrição própria e sem override, o card some parte de
+ * "descrição" em vez de mostrar qualquer placeholder — texto tipo "TODO"
+ * na tela pra um visitante é pior do que não ter descrição nenhuma.
  */
 function mergeProjects(repos: GithubRepo[], vercelProjects: VercelProject[]): MenuProject[] {
   const vercelByName = new Map(vercelProjects.map((p) => [normalize(p.name), p]));
 
   const matched = repos
     .map((repo) => {
-      const vp = vercelByName.get(normalize(repo.name));
+      const slug = normalize(repo.name);
+      if (EXCLUDED_SLUGS.has(slug)) return null;
+
+      const vp = vercelByName.get(slug);
       if (!vp || !vp.productionUrl) return null;
 
       const deployedAt = vp.lastDeployedAt ?? repo.pushedAt;
 
       const project: MenuProject = {
-        slug: normalize(repo.name),
+        slug,
         number: 0,
         name: repo.name,
-        description: repo.description || "TODO: escrever uma descrição curta pra esse projeto.",
+        description: DESCRIPTION_OVERRIDES[slug] ?? repo.description ?? "",
         category: inferCategory(repo),
         stack: inferStack(repo),
         liveUrl: vp.productionUrl,

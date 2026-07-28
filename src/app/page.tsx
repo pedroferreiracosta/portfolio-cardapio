@@ -3,7 +3,6 @@ import { Hero } from "@/components/Hero";
 import { TextRevealWall } from "@/components/motion/TextRevealWall";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ProcessSection } from "@/components/ProcessSection";
-import { SocialProof } from "@/components/SocialProof";
 import { ContactCta } from "@/components/ContactCta";
 import { Footer } from "@/components/Footer";
 import { getMenuProjects } from "@/lib/projects";
@@ -31,7 +30,7 @@ export default async function Home() {
         </div>
         <ProjectsSection projects={projects} />
         <ProcessSection />
-        <SocialProof />
+        {/* SocialProof volta quando houver depoimentos reais — ver src/components/SocialProof.tsx */}
         <ContactCta />
       </main>
       <Footer />

@@ -43,7 +43,9 @@ export function ProjectCard({ project }: { project: MenuProject }) {
         </div>
 
         <h3 className="font-display text-xl font-semibold text-fg mb-2">{project.name}</h3>
-        <p className="text-muted-fg text-sm leading-relaxed mb-5">{project.description}</p>
+        {project.description && (
+          <p className="text-muted-fg text-sm leading-relaxed mb-5">{project.description}</p>
+        )}
 
         <ul className="flex flex-wrap gap-2 mb-5" aria-label="Stack técnica">
           {project.stack.map((item) => (

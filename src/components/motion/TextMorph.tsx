@@ -8,8 +8,9 @@
 // content instead: the outer wrapper below is inline-flex and only reserves
 // width via the hidden longest-word anchor, so it sits at whatever font-size
 // the surrounding text already has rather than needing its own font/color
-// config. The blur/scale keyframe morph and the SVG threshold-filter "goo"
-// look are otherwise unchanged.
+// config. The original Originkit version ran the crossfade through an SVG
+// threshold filter for a gooey letter-melt look; that read as messy here, so
+// this keeps only the blur/scale/opacity keyframe crossfade underneath it.
 import { useId, useMemo, type CSSProperties } from "react";
 
 interface Props {
@@ -23,7 +24,6 @@ interface Props {
 export function TextMorph({ words, className, style, morphDuration = 0.6, holdDuration = 1.4 }: Props) {
   const rawId = useId();
   const safeId = rawId.replace(/[:]/g, "");
-  const filterId = `tm-thr-${safeId}`;
   const animName = `tm-rot-${safeId}`;
 
   const count = Math.max(1, words.length);
@@ -63,30 +63,12 @@ export function TextMorph({ words, className, style, morphDuration = 0.6, holdDu
     >
       <style>{keyframes}</style>
 
-      <svg style={{ position: "absolute", width: 0, height: 0, pointerEvents: "none" }} aria-hidden>
-        <defs>
-          <filter id={filterId}>
-            <feColorMatrix
-              in="SourceGraphic"
-              type="matrix"
-              values="1 0 0 0 0
-                      0 1 0 0 0
-                      0 0 1 0 0
-                      0 0 0 25 -9"
-              result="goo"
-            />
-            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-          </filter>
-        </defs>
-      </svg>
-
       <span
         style={{
           position: "relative",
           display: "inline-flex",
           justifyContent: "center",
           alignItems: "center",
-          filter: `url(#${filterId})`,
         }}
       >
         {/* Width anchor: longest word reserves space so surrounding text never reflows */}
