@@ -1,6 +1,9 @@
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 import { HeroReveal } from "@/components/motion/HeroReveal";
-import { ChromaticWaves } from "@/components/motion/ChromaticWaves";
+import { BlackHole } from "@/components/motion/BlackHole";
+import { TextMorph } from "@/components/motion/TextMorph";
+
+const PROJECT_KINDS = ["site", "landing page", "e-commerce", "dashboard", "sistema"];
 
 export function Hero() {
   return (
@@ -8,7 +11,7 @@ export function Hero() {
       id="hero"
       className="relative min-h-[92svh] flex flex-col justify-center px-6 md:px-12 max-w-5xl mx-auto pt-24 overflow-hidden"
     >
-      <ChromaticWaves />
+      <BlackHole />
       <div
         aria-hidden
         className="absolute inset-0 bg-gradient-to-b from-tinta/20 via-tinta/55 to-tinta pointer-events-none"
@@ -24,7 +27,9 @@ export function Hero() {
             {siteConfig.name}
             <br />
             <span className="font-medium text-papel/60">
-              coloca o seu projeto no ar também.
+              coloca o seu{" "}
+              <TextMorph words={PROJECT_KINDS} className="text-cobre" />
+              {" "}no ar também.
             </span>
           </h1>
         </HeroReveal>
