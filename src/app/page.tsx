@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { TextRevealWall } from "@/components/motion/TextRevealWall";
 import { MenuSection } from "@/components/MenuSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { SocialProof } from "@/components/SocialProof";
@@ -25,6 +26,9 @@ export default async function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <div className="border-y border-grafite/20 bg-tinta-alta/40 py-6">
+          <TextRevealWall className="max-w-5xl mx-auto px-6 md:px-12" style={{ height: 90 }} />
+        </div>
         <MenuSection projects={projects} />
         <ProcessSection />
         <SocialProof />
